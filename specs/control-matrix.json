@@ -1,0 +1,4467 @@
+{
+  "project": "CyberAus Goat",
+  "version": "1.0",
+  "source": "https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+  "basis": "November 2023 Appendix B, ML2 engineering target. Local IDs use strategy and ordinal. No results or maturity rating.",
+  "usage": "Select a feature. Join each control to its criterion and to every work item. Evaluate each item per actual applicable asset. Record product and site evidence separately. External refers to site duties. Conditional exclusions need current evidence of absence with a reviewer and a trigger to reopen. See acceptance.md.",
+  "rules": {
+    "implementation_task": "T035",
+    "release_tasks": [
+      "T036",
+      "T037",
+      "T038",
+      "T039",
+      "T040",
+      "T041"
+    ],
+    "operator_evidence_fields": [
+      "feature",
+      "control",
+      "work",
+      "asset",
+      "deployment",
+      "release_digest",
+      "scope",
+      "owner",
+      "observed_utc",
+      "result",
+      "evidence_ref",
+      "reviewer",
+      "review_due",
+      "recheck_trigger"
+    ],
+    "evidence_key": "deployment/run/feature/asset/work/evidence",
+    "missing": "Open. Never infer a site pass from an application test."
+  },
+  "criteria": {
+    "E8-ML2-APP-01": {
+      "strategy": "Patch applications",
+      "position": 1,
+      "acceptance": "Reconcile new and missing packages against automated discovery at least every 14 days.",
+      "work": [
+        "INV-10"
+      ]
+    },
+    "E8-ML2-APP-02": {
+      "strategy": "Patch applications",
+      "position": 2,
+      "acceptance": "Require a current advisory source and recorded refresh for package assessment.",
+      "work": [
+        "VUL-10"
+      ]
+    },
+    "E8-ML2-APP-03": {
+      "strategy": "Patch applications",
+      "position": 3,
+      "acceptance": "Show daily missing-patch checks for online services.",
+      "work": [
+        "VUL-11"
+      ]
+    },
+    "E8-ML2-APP-04": {
+      "strategy": "Patch applications",
+      "position": 4,
+      "acceptance": "Show weekly coverage of browsers, extensions, office, mail, PDF and security tools.",
+      "work": [
+        "VUL-11"
+      ]
+    },
+    "E8-ML2-APP-05": {
+      "strategy": "Patch applications",
+      "position": 5,
+      "acceptance": "Show fortnightly checks for other installed applications.",
+      "work": [
+        "VUL-11"
+      ]
+    },
+    "E8-ML2-APP-06": {
+      "strategy": "Patch applications",
+      "position": 6,
+      "acceptance": "For online service critical or working-exploit notices demonstrate effective treatment within 48 hours of vendor release.",
+      "work": [
+        "VUL-12",
+        "APP-10",
+        "VUL-13"
+      ]
+    },
+    "E8-ML2-APP-07": {
+      "strategy": "Patch applications",
+      "position": 7,
+      "acceptance": "For remaining non-critical online service notices with no working exploit demonstrate treatment within 14 days.",
+      "work": [
+        "VUL-12",
+        "APP-10",
+        "VUL-13"
+      ]
+    },
+    "E8-ML2-APP-08": {
+      "strategy": "Patch applications",
+      "position": 8,
+      "acceptance": "Demonstrate treatment of priority desktop and security applications within 14 days.",
+      "work": [
+        "VUL-12",
+        "APP-10",
+        "VUL-13"
+      ]
+    },
+    "E8-ML2-APP-09": {
+      "strategy": "Patch applications",
+      "position": 9,
+      "acceptance": "Demonstrate treatment of remaining application updates within one calendar month.",
+      "work": [
+        "VUL-12",
+        "APP-10",
+        "VUL-13"
+      ]
+    },
+    "E8-ML2-APP-10": {
+      "strategy": "Patch applications",
+      "position": 10,
+      "acceptance": "Remove unsupported online service deployments from active inventory.",
+      "work": [
+        "INV-11"
+      ]
+    },
+    "E8-ML2-APP-11": {
+      "strategy": "Patch applications",
+      "position": 11,
+      "acceptance": "Remove retired priority applications, extensions and legacy Flash components.",
+      "work": [
+        "INV-11"
+      ]
+    },
+    "E8-ML2-OS-01": {
+      "strategy": "Patch operating systems",
+      "position": 1,
+      "acceptance": "Reconcile OS inventory with actual hosts at least once per fortnight.",
+      "work": [
+        "INV-10"
+      ]
+    },
+    "E8-ML2-OS-02": {
+      "strategy": "Patch operating systems",
+      "position": 2,
+      "acceptance": "Verify current advisories for each host operating system.",
+      "work": [
+        "VUL-10"
+      ]
+    },
+    "E8-ML2-OS-03": {
+      "strategy": "Patch operating systems",
+      "position": 3,
+      "acceptance": "Check exposed server and network device operating systems for missing patches daily.",
+      "work": [
+        "VUL-11"
+      ]
+    },
+    "E8-ML2-OS-04": {
+      "strategy": "Patch operating systems",
+      "position": 4,
+      "acceptance": "Check internal server, workstation and internal network device operating systems fortnightly.",
+      "work": [
+        "VUL-11"
+      ]
+    },
+    "E8-ML2-OS-05": {
+      "strategy": "Patch operating systems",
+      "position": 5,
+      "acceptance": "Show effective remediation within 48 hours for critical or working-exploit updates on exposed systems.",
+      "work": [
+        "VUL-12",
+        "OS-10",
+        "VUL-13"
+      ]
+    },
+    "E8-ML2-OS-06": {
+      "strategy": "Patch operating systems",
+      "position": 6,
+      "acceptance": "Show remediation within 14 days for other non-critical exposed OS updates without working exploits.",
+      "work": [
+        "VUL-12",
+        "OS-10",
+        "VUL-13"
+      ]
+    },
+    "E8-ML2-OS-07": {
+      "strategy": "Patch operating systems",
+      "position": 7,
+      "acceptance": "Show remediation within one calendar month for internal systems and workstations.",
+      "work": [
+        "VUL-12",
+        "OS-10",
+        "VUL-13"
+      ]
+    },
+    "E8-ML2-OS-08": {
+      "strategy": "Patch operating systems",
+      "position": 8,
+      "acceptance": "Retire unsupported operating systems and prevent reintroduction during recovery.",
+      "work": [
+        "INV-11"
+      ]
+    },
+    "E8-ML2-MFA-01": {
+      "strategy": "Multi-factor authentication",
+      "position": 1,
+      "acceptance": "Obtain workforce MFA evidence for sensitive internal-provider services.",
+      "work": [
+        "IAM-10",
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-02": {
+      "strategy": "Multi-factor authentication",
+      "position": 2,
+      "acceptance": "Obtain workforce MFA evidence for sensitive third-party services.",
+      "work": [
+        "IAM-10",
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-03": {
+      "strategy": "Multi-factor authentication",
+      "position": 3,
+      "acceptance": "Confirm workforce MFA where offered on other third-party services.",
+      "work": [
+        "IAM-10",
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-04": {
+      "strategy": "Multi-factor authentication",
+      "position": 4,
+      "acceptance": "Check staff MFA on internally provided systems holding sensitive customer data.",
+      "work": [
+        "IAM-10",
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-05": {
+      "strategy": "Multi-factor authentication",
+      "position": 5,
+      "acceptance": "Check staff MFA on externally provided systems holding sensitive customer data.",
+      "work": [
+        "IAM-10",
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-06": {
+      "strategy": "Multi-factor authentication",
+      "position": 6,
+      "acceptance": "Check customer MFA for access to sensitive customer information.",
+      "work": [
+        "IAM-10",
+        "IAM-12"
+      ]
+    },
+    "E8-ML2-MFA-07": {
+      "strategy": "Multi-factor authentication",
+      "position": 7,
+      "acceptance": "Observe privileged system access with verified MFA.",
+      "work": [
+        "IAM-10",
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-08": {
+      "strategy": "Multi-factor authentication",
+      "position": 8,
+      "acceptance": "Observe ordinary system access with verified MFA.",
+      "work": [
+        "IAM-10",
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-09": {
+      "strategy": "Multi-factor authentication",
+      "position": 9,
+      "acceptance": "Verify possession plus a separate knowledge factor or an authenticator unlocked by a PIN or biometric.",
+      "work": [
+        "IAM-11",
+        "IAM-12"
+      ]
+    },
+    "E8-ML2-MFA-10": {
+      "strategy": "Multi-factor authentication",
+      "position": 10,
+      "acceptance": "Demonstrate phishing-resistant access to workforce online services.",
+      "work": [
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-11": {
+      "strategy": "Multi-factor authentication",
+      "position": 11,
+      "acceptance": "Verify a phishing-resistant option for applicable customer service sign-ins.",
+      "work": [
+        "IAM-12"
+      ]
+    },
+    "E8-ML2-MFA-12": {
+      "strategy": "Multi-factor authentication",
+      "position": 12,
+      "acceptance": "Exercise phishing-resistant access for ordinary and administrative system accounts.",
+      "work": [
+        "IAM-11"
+      ]
+    },
+    "E8-ML2-MFA-13": {
+      "strategy": "Multi-factor authentication",
+      "position": 13,
+      "acceptance": "Reconcile central receipts for both accepted and denied MFA attempts.",
+      "work": [
+        "LOG-10",
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-MFA-14": {
+      "strategy": "Multi-factor authentication",
+      "position": 14,
+      "acceptance": "Verify that unauthorised modification and deletion of these records is prevented.",
+      "work": [
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-MFA-15": {
+      "strategy": "Multi-factor authentication",
+      "position": 15,
+      "acceptance": "Check timely review of relevant exposed-server activity.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-MFA-16": {
+      "strategy": "Multi-factor authentication",
+      "position": 16,
+      "acceptance": "Assess the observed event within the agreed incident triage window.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-MFA-17": {
+      "strategy": "Multi-factor authentication",
+      "position": 17,
+      "acceptance": "Exercise prompt escalation to the security lead or delegate.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-MFA-18": {
+      "strategy": "Multi-factor authentication",
+      "position": 18,
+      "acceptance": "Simulate the reporting decision and ASD notification path without sending a real report.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-MFA-19": {
+      "strategy": "Multi-factor authentication",
+      "position": 19,
+      "acceptance": "Demonstrate activation of the incident plan when the exercise meets incident criteria.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-ADM-01": {
+      "strategy": "Restrict administrative privileges",
+      "position": 1,
+      "acceptance": "Match first administrative access to prior recorded approval.",
+      "work": [
+        "ADM-10"
+      ]
+    },
+    "E8-ML2-ADM-02": {
+      "strategy": "Restrict administrative privileges",
+      "position": 2,
+      "acceptance": "Require revalidation of privileged assignments including repository rights within twelve months.",
+      "work": [
+        "ADM-10"
+      ]
+    },
+    "E8-ML2-ADM-03": {
+      "strategy": "Restrict administrative privileges",
+      "position": 3,
+      "acceptance": "Disable idle system or application privilege after 45 days.",
+      "work": [
+        "ADM-10"
+      ]
+    },
+    "E8-ML2-ADM-04": {
+      "strategy": "Restrict administrative privileges",
+      "position": 4,
+      "acceptance": "Confirm distinct named administrative accounts and purpose restrictions.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-05": {
+      "strategy": "Restrict administrative privileges",
+      "position": 5,
+      "acceptance": "Verify general internet, browsing and email restrictions for administrators.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-06": {
+      "strategy": "Restrict administrative privileges",
+      "position": 6,
+      "acceptance": "Review any permitted online administrator access against its documented purpose.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-07": {
+      "strategy": "Restrict administrative privileges",
+      "position": 7,
+      "acceptance": "Inspect separate environments for normal and administrative work.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-08": {
+      "strategy": "Restrict administrative privileges",
+      "position": 8,
+      "acceptance": "Verify the privileged environment does not run as a guest of an ordinary environment.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-09": {
+      "strategy": "Restrict administrative privileges",
+      "position": 9,
+      "acceptance": "Show an ordinary identity cannot enter the privileged environment.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-10": {
+      "strategy": "Restrict administrative privileges",
+      "position": 10,
+      "acceptance": "Show privileged identities cannot enter ordinary environments subject to the applicable local exception.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-11": {
+      "strategy": "Restrict administrative privileges",
+      "position": 11,
+      "acceptance": "Verify jump-server mediation and named attribution for administrative connections.",
+      "work": [
+        "ADM-11"
+      ]
+    },
+    "E8-ML2-ADM-12": {
+      "strategy": "Restrict administrative privileges",
+      "position": 12,
+      "acceptance": "Confirm separate managed credentials for recovery, service and local administration.",
+      "work": [
+        "ADM-12"
+      ]
+    },
+    "E8-ML2-ADM-13": {
+      "strategy": "Restrict administrative privileges",
+      "position": 13,
+      "acceptance": "Reconcile privileged access and denials at the central event destination.",
+      "work": [
+        "LOG-10",
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-ADM-14": {
+      "strategy": "Restrict administrative privileges",
+      "position": 14,
+      "acceptance": "Correlate account and group administration with central event records.",
+      "work": [
+        "LOG-10",
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-ADM-15": {
+      "strategy": "Restrict administrative privileges",
+      "position": 15,
+      "acceptance": "Verify that unauthorised modification and deletion of these records is prevented.",
+      "work": [
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-ADM-16": {
+      "strategy": "Restrict administrative privileges",
+      "position": 16,
+      "acceptance": "Check timely review of relevant exposed-server activity.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-ADM-17": {
+      "strategy": "Restrict administrative privileges",
+      "position": 17,
+      "acceptance": "Assess the observed event within the agreed incident triage window.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-ADM-18": {
+      "strategy": "Restrict administrative privileges",
+      "position": 18,
+      "acceptance": "Exercise prompt escalation to the security lead or delegate.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-ADM-19": {
+      "strategy": "Restrict administrative privileges",
+      "position": 19,
+      "acceptance": "Simulate the reporting decision and ASD notification path without sending a real report.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-ADM-20": {
+      "strategy": "Restrict administrative privileges",
+      "position": 20,
+      "acceptance": "Demonstrate activation of the incident plan when the exercise meets incident criteria.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-EXE-01": {
+      "strategy": "Application control",
+      "position": 1,
+      "acceptance": "Collect evidence of active workstation execution restrictions.",
+      "work": [
+        "EXE-12"
+      ]
+    },
+    "E8-ML2-EXE-02": {
+      "strategy": "Application control",
+      "position": 2,
+      "acceptance": "Check runtime enforcement for in-scope exposed server processes.",
+      "work": [
+        "EXE-10",
+        "EXE-11"
+      ]
+    },
+    "E8-ML2-EXE-03": {
+      "strategy": "Application control",
+      "position": 3,
+      "acceptance": "Include user-profile and temporary directories in approved and denied fixture tests.",
+      "work": [
+        "EXE-10",
+        "EXE-11",
+        "EXE-12"
+      ]
+    },
+    "E8-ML2-EXE-04": {
+      "strategy": "Application control",
+      "position": 4,
+      "acceptance": "Verify remaining locations including mounted storage.",
+      "work": [
+        "EXE-10",
+        "EXE-11",
+        "EXE-12"
+      ]
+    },
+    "E8-ML2-EXE-05": {
+      "strategy": "Application control",
+      "position": 5,
+      "acceptance": "Prove enforcement for all applicable executable, library, installer and script types.",
+      "work": [
+        "EXE-10",
+        "EXE-11",
+        "EXE-12"
+      ]
+    },
+    "E8-ML2-EXE-06": {
+      "strategy": "Application control",
+      "position": 6,
+      "acceptance": "Check Windows policy against the applicable recommended blocklist.",
+      "work": [
+        "EXE-12"
+      ]
+    },
+    "E8-ML2-EXE-07": {
+      "strategy": "Application control",
+      "position": 7,
+      "acceptance": "Verify execution policy has been reassessed within one year.",
+      "work": [
+        "EXE-13"
+      ]
+    },
+    "E8-ML2-EXE-08": {
+      "strategy": "Application control",
+      "position": 8,
+      "acceptance": "Match permitted and rejected process launches to their central event records.",
+      "work": [
+        "EXE-11",
+        "EXE-12",
+        "LOG-11",
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-EXE-09": {
+      "strategy": "Application control",
+      "position": 9,
+      "acceptance": "Verify that unauthorised modification and deletion of these records is prevented.",
+      "work": [
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-EXE-10": {
+      "strategy": "Application control",
+      "position": 10,
+      "acceptance": "Check timely review of relevant exposed-server activity.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-EXE-11": {
+      "strategy": "Application control",
+      "position": 11,
+      "acceptance": "Assess the observed event within the agreed incident triage window.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-EXE-12": {
+      "strategy": "Application control",
+      "position": 12,
+      "acceptance": "Exercise prompt escalation to the security lead or delegate.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-EXE-13": {
+      "strategy": "Application control",
+      "position": 13,
+      "acceptance": "Simulate the reporting decision and ASD notification path without sending a real report.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-EXE-14": {
+      "strategy": "Application control",
+      "position": 14,
+      "acceptance": "Demonstrate activation of the incident plan when the exercise meets incident criteria.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-MAC-01": {
+      "strategy": "Restrict Microsoft Office macros",
+      "position": 1,
+      "acceptance": "Document a business reason for every user allowed to run macros.",
+      "work": [
+        "END-10",
+        "MAC-10"
+      ]
+    },
+    "E8-ML2-MAC-02": {
+      "strategy": "Restrict Microsoft Office macros",
+      "position": 2,
+      "acceptance": "Prove that Office prevents macros from internet-origin files.",
+      "work": [
+        "END-10",
+        "MAC-10"
+      ]
+    },
+    "E8-ML2-MAC-03": {
+      "strategy": "Restrict Microsoft Office macros",
+      "position": 3,
+      "acceptance": "Check effective malware scanning for Office macros.",
+      "work": [
+        "END-10",
+        "MAC-10"
+      ]
+    },
+    "E8-ML2-MAC-04": {
+      "strategy": "Restrict Microsoft Office macros",
+      "position": 4,
+      "acceptance": "Verify Office macro access to Win32 calls is blocked.",
+      "work": [
+        "END-10",
+        "MAC-10"
+      ]
+    },
+    "E8-ML2-MAC-05": {
+      "strategy": "Restrict Microsoft Office macros",
+      "position": 5,
+      "acceptance": "Demonstrate that a normal user cannot relax the effective macro policy.",
+      "work": [
+        "END-10",
+        "MAC-10"
+      ]
+    },
+    "E8-ML2-USR-01": {
+      "strategy": "User application hardening",
+      "position": 1,
+      "acceptance": "Confirm Internet Explorer 11 has been removed or disabled.",
+      "work": [
+        "END-10",
+        "USR-10"
+      ]
+    },
+    "E8-ML2-USR-02": {
+      "strategy": "User application hardening",
+      "position": 2,
+      "acceptance": "Verify managed browsers prevent internet Java content.",
+      "work": [
+        "END-10",
+        "USR-10"
+      ]
+    },
+    "E8-ML2-USR-03": {
+      "strategy": "User application hardening",
+      "position": 3,
+      "acceptance": "Verify managed blocking of online advertisements.",
+      "work": [
+        "END-10",
+        "USR-10"
+      ]
+    },
+    "E8-ML2-USR-04": {
+      "strategy": "User application hardening",
+      "position": 4,
+      "acceptance": "Check the browser against the stricter applicable ASD and vendor settings.",
+      "work": [
+        "END-10",
+        "USR-10"
+      ]
+    },
+    "E8-ML2-USR-05": {
+      "strategy": "User application hardening",
+      "position": 5,
+      "acceptance": "Test that ordinary users cannot relax browser restrictions.",
+      "work": [
+        "END-10",
+        "USR-10"
+      ]
+    },
+    "E8-ML2-USR-06": {
+      "strategy": "User application hardening",
+      "position": 6,
+      "acceptance": "Inspect Office policy blocking child processes.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-07": {
+      "strategy": "User application hardening",
+      "position": 7,
+      "acceptance": "Inspect Office restrictions against executable file creation.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-08": {
+      "strategy": "User application hardening",
+      "position": 8,
+      "acceptance": "Verify Office process-injection restrictions.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-09": {
+      "strategy": "User application hardening",
+      "position": 9,
+      "acceptance": "Verify Office restrictions on OLE package activation.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-10": {
+      "strategy": "User application hardening",
+      "position": 10,
+      "acceptance": "Review effective productivity suite settings against the stricter baseline.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-11": {
+      "strategy": "User application hardening",
+      "position": 11,
+      "acceptance": "Check productivity suite policy cannot be relaxed by end users.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-12": {
+      "strategy": "User application hardening",
+      "position": 12,
+      "acceptance": "Verify PDF readers cannot launch child processes.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-13": {
+      "strategy": "User application hardening",
+      "position": 13,
+      "acceptance": "Review the stricter applicable PDF reader settings.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-14": {
+      "strategy": "User application hardening",
+      "position": 14,
+      "acceptance": "Verify normal users cannot override PDF reader policy.",
+      "work": [
+        "END-10",
+        "USR-11"
+      ]
+    },
+    "E8-ML2-USR-15": {
+      "strategy": "User application hardening",
+      "position": 15,
+      "acceptance": "Match PowerShell transcription, module and script-block events to central records where applicable.",
+      "work": [
+        "LOG-11",
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-USR-16": {
+      "strategy": "User application hardening",
+      "position": 16,
+      "acceptance": "Confirm protected central process events with command-line context.",
+      "work": [
+        "LOG-11",
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-USR-17": {
+      "strategy": "User application hardening",
+      "position": 17,
+      "acceptance": "Verify that unauthorised modification and deletion of these records is prevented.",
+      "work": [
+        "LOG-12"
+      ]
+    },
+    "E8-ML2-USR-18": {
+      "strategy": "User application hardening",
+      "position": 18,
+      "acceptance": "Check timely review of relevant exposed-server activity.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-USR-19": {
+      "strategy": "User application hardening",
+      "position": 19,
+      "acceptance": "Assess the observed event within the agreed incident triage window.",
+      "work": [
+        "IR-10"
+      ]
+    },
+    "E8-ML2-USR-20": {
+      "strategy": "User application hardening",
+      "position": 20,
+      "acceptance": "Exercise prompt escalation to the security lead or delegate.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-USR-21": {
+      "strategy": "User application hardening",
+      "position": 21,
+      "acceptance": "Simulate the reporting decision and ASD notification path without sending a real report.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-USR-22": {
+      "strategy": "User application hardening",
+      "position": 22,
+      "acceptance": "Demonstrate activation of the incident plan when the exercise meets incident criteria.",
+      "work": [
+        "IR-11"
+      ]
+    },
+    "E8-ML2-BAK-01": {
+      "strategy": "Regular backups",
+      "position": 1,
+      "acceptance": "Compare backup content, schedule and retention with the agreed recovery need.",
+      "work": [
+        "BAK-10"
+      ]
+    },
+    "E8-ML2-BAK-02": {
+      "strategy": "Regular backups",
+      "position": 2,
+      "acceptance": "Verify consistent recovery time for Goat data, release and matching configuration.",
+      "work": [
+        "BAK-10",
+        "BAK-12"
+      ]
+    },
+    "E8-ML2-BAK-03": {
+      "strategy": "Regular backups",
+      "position": 3,
+      "acceptance": "Check isolated recovery custody and durable protected backup storage.",
+      "work": [
+        "BAK-10",
+        "BAK-11"
+      ]
+    },
+    "E8-ML2-BAK-04": {
+      "strategy": "Regular backups",
+      "position": 4,
+      "acceptance": "Witness restoration on a clean isolated target and verify a common recovery point.",
+      "work": [
+        "BAK-12"
+      ]
+    },
+    "E8-ML2-BAK-05": {
+      "strategy": "Regular backups",
+      "position": 5,
+      "acceptance": "Verify ordinary users cannot read another user's backup.",
+      "work": [
+        "BAK-11"
+      ]
+    },
+    "E8-ML2-BAK-06": {
+      "strategy": "Regular backups",
+      "position": 6,
+      "acceptance": "Verify privileged users without a backup role cannot read another user's backup.",
+      "work": [
+        "BAK-11"
+      ]
+    },
+    "E8-ML2-BAK-07": {
+      "strategy": "Regular backups",
+      "position": 7,
+      "acceptance": "Verify ordinary users cannot change or delete protected copies.",
+      "work": [
+        "BAK-11"
+      ]
+    },
+    "E8-ML2-BAK-08": {
+      "strategy": "Regular backups",
+      "position": 8,
+      "acceptance": "Verify privileged users without a backup role cannot change or delete protected copies.",
+      "work": [
+        "BAK-11"
+      ]
+    }
+  },
+  "work": {
+    "INV-10": {
+      "responsibility": "Shared",
+      "asset_group": "Release and site inventory",
+      "owner": "Feature implementer and site operator",
+      "check": "Compare the Goat SBOM and runtime with host and browser runner discovery. Add a dummy component and remove one expected component. Both differences must appear.",
+      "requires": [],
+      "controls": [
+        "E8-ML2-APP-01",
+        "E8-ML2-OS-01"
+      ],
+      "evidence": "inventory-diff.json"
+    },
+    "VUL-10": {
+      "responsibility": "Shared",
+      "asset_group": "Release and host scanners",
+      "owner": "Feature implementer and site operator",
+      "check": "Record tool and advisory versions. Refresh every six hours. Reject an expired source, a known newer missing feed or a refresh older than 24 hours.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-APP-02",
+        "E8-ML2-OS-02"
+      ],
+      "evidence": "feed-health.json"
+    },
+    "VUL-11": {
+      "responsibility": "Shared",
+      "asset_group": "Deployment and runner",
+      "owner": "Feature implementer and site operator",
+      "check": "Check the candidate on change and schedule missing-update checks at least every 12 hours for enrolled assets. Omit one asset to verify the gap is reported.",
+      "requires": [
+        "VUL-10"
+      ],
+      "controls": [
+        "E8-ML2-APP-03",
+        "E8-ML2-APP-04",
+        "E8-ML2-APP-05",
+        "E8-ML2-OS-03",
+        "E8-ML2-OS-04"
+      ],
+      "evidence": "scan-coverage.json"
+    },
+    "VUL-12": {
+      "responsibility": "Shared",
+      "asset_group": "Advisory register",
+      "owner": "Feature implementer and site operator",
+      "check": "Calculate the earliest applicable deadline from UTC publication time. Test before, at and after each boundary and month end. New severity must not restart the clock.",
+      "requires": [
+        "VUL-11"
+      ],
+      "controls": [
+        "E8-ML2-APP-06",
+        "E8-ML2-APP-07",
+        "E8-ML2-APP-08",
+        "E8-ML2-APP-09",
+        "E8-ML2-OS-05",
+        "E8-ML2-OS-06",
+        "E8-ML2-OS-07"
+      ],
+      "evidence": "patch-deadlines.json"
+    },
+    "OS-10": {
+      "responsibility": "External",
+      "asset_group": "Origin and runner hosts",
+      "owner": "Site operator",
+      "check": "Site operations applies vendor treatment, verifies restart requirements and supplies active system versions. A pending reboot alone cannot close the item.",
+      "requires": [
+        "VUL-12"
+      ],
+      "controls": [
+        "E8-ML2-OS-05",
+        "E8-ML2-OS-06",
+        "E8-ML2-OS-07"
+      ],
+      "evidence": "os-activation.json"
+    },
+    "APP-10": {
+      "responsibility": "Shared",
+      "asset_group": "Published application",
+      "owner": "Feature implementer and site operator",
+      "check": "Replace affected dependencies, stage the identified package and verify authenticated read on the running release. Reject an unapproved build.",
+      "requires": [
+        "VUL-12"
+      ],
+      "controls": [
+        "E8-ML2-APP-06",
+        "E8-ML2-APP-07",
+        "E8-ML2-APP-08",
+        "E8-ML2-APP-09"
+      ],
+      "evidence": "release-transition.json"
+    },
+    "VUL-13": {
+      "responsibility": "Shared",
+      "asset_group": "Deployed runtime",
+      "owner": "Feature implementer and site operator",
+      "check": "Compare process and library versions to the intended fix. Rescan after activation and verify the normal workflow. An old active version keeps the issue open.",
+      "requires": [
+        "OS-10",
+        "APP-10"
+      ],
+      "controls": [
+        "E8-ML2-APP-06",
+        "E8-ML2-APP-07",
+        "E8-ML2-APP-08",
+        "E8-ML2-APP-09",
+        "E8-ML2-OS-05",
+        "E8-ML2-OS-06",
+        "E8-ML2-OS-07"
+      ],
+      "evidence": "activation-report.json"
+    },
+    "INV-11": {
+      "responsibility": "Shared",
+      "asset_group": "Deployment inventory",
+      "owner": "Feature implementer and site operator",
+      "check": "Record support deadlines and check the proposed rollback package. Reject an unsupported target and verify removal or replacement.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-APP-10",
+        "E8-ML2-APP-11",
+        "E8-ML2-OS-08"
+      ],
+      "evidence": "support-status.json"
+    },
+    "IAM-10": {
+      "responsibility": "Shared",
+      "asset_group": "Application and site access",
+      "owner": "Feature implementer and site operator",
+      "check": "Inventory browser, API, reset and real administrator access separately. Compare with tested routes and reject an undeclared path.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-MFA-01",
+        "E8-ML2-MFA-02",
+        "E8-ML2-MFA-03",
+        "E8-ML2-MFA-04",
+        "E8-ML2-MFA-05",
+        "E8-ML2-MFA-06",
+        "E8-ML2-MFA-07",
+        "E8-ML2-MFA-08"
+      ],
+      "evidence": "authentication-coverage.json"
+    },
+    "IAM-11": {
+      "responsibility": "External",
+      "asset_group": "Workforce and privileged access",
+      "owner": "Site operator",
+      "check": "Site identity owner verifies appropriate phishing-resistant MFA for human access, including fallback paths. A synthetic Goat login cannot satisfy this check.",
+      "requires": [
+        "IAM-10"
+      ],
+      "controls": [
+        "E8-ML2-MFA-01",
+        "E8-ML2-MFA-02",
+        "E8-ML2-MFA-03",
+        "E8-ML2-MFA-04",
+        "E8-ML2-MFA-05",
+        "E8-ML2-MFA-07",
+        "E8-ML2-MFA-08",
+        "E8-ML2-MFA-09",
+        "E8-ML2-MFA-10",
+        "E8-ML2-MFA-12"
+      ],
+      "evidence": "sign-in-results.json"
+    },
+    "IAM-12": {
+      "responsibility": "External",
+      "asset_group": "Customer identity scope",
+      "owner": "Site operator",
+      "check": "Document absence of a customer identity service in the fixture. If customer services enter scope verify MFA and a phishing-resistant option with the site owner.",
+      "requires": [
+        "IAM-10"
+      ],
+      "controls": [
+        "E8-ML2-MFA-06",
+        "E8-ML2-MFA-09",
+        "E8-ML2-MFA-11"
+      ],
+      "evidence": "customer-mfa.json"
+    },
+    "ADM-10": {
+      "responsibility": "External",
+      "asset_group": "Host and repository roles",
+      "owner": "Site operator",
+      "check": "Check approval, last use and revalidation. Exercise expired authorisation using synthetic dated records.",
+      "requires": [
+        "IAM-10"
+      ],
+      "controls": [
+        "E8-ML2-ADM-01",
+        "E8-ML2-ADM-02",
+        "E8-ML2-ADM-03"
+      ],
+      "evidence": "grant-transitions.json"
+    },
+    "ADM-11": {
+      "responsibility": "Shared",
+      "asset_group": "Private reset and host management",
+      "owner": "Feature implementer and site operator",
+      "check": "Deny user sessions and public requests at reset. Confirm approved private execution, separate host administration and an attributable management path.",
+      "requires": [
+        "IAM-10"
+      ],
+      "controls": [
+        "E8-ML2-ADM-04",
+        "E8-ML2-ADM-05",
+        "E8-ML2-ADM-06",
+        "E8-ML2-ADM-07",
+        "E8-ML2-ADM-08",
+        "E8-ML2-ADM-09",
+        "E8-ML2-ADM-10",
+        "E8-ML2-ADM-11"
+      ],
+      "evidence": "management-paths.json"
+    },
+    "ADM-12": {
+      "responsibility": "Shared",
+      "asset_group": "Service credentials",
+      "owner": "Feature implementer and site operator",
+      "check": "Use protected external secrets. Rotate a synthetic credential, confirm the new access and rejection of the old credential without logging either.",
+      "requires": [
+        "IAM-10"
+      ],
+      "controls": [
+        "E8-ML2-ADM-12"
+      ],
+      "evidence": "credential-rotation.json"
+    },
+    "EXE-10": {
+      "responsibility": "Shared",
+      "asset_group": "Release inventory",
+      "owner": "Feature implementer and site operator",
+      "check": "Identify approved binaries, native libraries, scripts, interpreters and installers. A changed file in writable storage must not inherit trust from its path.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-EXE-02",
+        "E8-ML2-EXE-03",
+        "E8-ML2-EXE-04",
+        "E8-ML2-EXE-05"
+      ],
+      "evidence": "execution-manifest-diff.json"
+    },
+    "EXE-11": {
+      "responsibility": "External",
+      "asset_group": "Server execution policy",
+      "owner": "Site operator",
+      "check": "Site owner demonstrates effective execution policy on the target platform with approved and denied inert fixtures including temporary and writable paths.",
+      "requires": [
+        "EXE-10"
+      ],
+      "controls": [
+        "E8-ML2-EXE-02",
+        "E8-ML2-EXE-03",
+        "E8-ML2-EXE-04",
+        "E8-ML2-EXE-05",
+        "E8-ML2-EXE-08"
+      ],
+      "evidence": "execution-decisions.json"
+    },
+    "EXE-12": {
+      "responsibility": "External",
+      "asset_group": "Endpoints and Windows hosts",
+      "owner": "Site operator",
+      "check": "Inspect actual workstation or Windows enforcement, policy version and blocklists. Require device-bound evidence for allowed and denied execution.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-EXE-01",
+        "E8-ML2-EXE-03",
+        "E8-ML2-EXE-04",
+        "E8-ML2-EXE-05",
+        "E8-ML2-EXE-06",
+        "E8-ML2-EXE-08"
+      ],
+      "evidence": "endpoint-execution.json"
+    },
+    "EXE-13": {
+      "responsibility": "External",
+      "asset_group": "Execution policy review",
+      "owner": "Site operator",
+      "check": "Verify dated policy review after changes and at least annually. Reject an expired review.",
+      "requires": [
+        "EXE-10"
+      ],
+      "controls": [
+        "E8-ML2-EXE-07"
+      ],
+      "evidence": "execution-review.json"
+    },
+    "END-10": {
+      "responsibility": "Shared",
+      "asset_group": "Runtime and browser runner",
+      "owner": "Feature implementer and site operator",
+      "check": "Inventory installed user applications separately on the release, server and test machine. Trigger re-evaluation when a previously absent program appears.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-MAC-01",
+        "E8-ML2-MAC-02",
+        "E8-ML2-MAC-03",
+        "E8-ML2-MAC-04",
+        "E8-ML2-MAC-05",
+        "E8-ML2-USR-01",
+        "E8-ML2-USR-02",
+        "E8-ML2-USR-03",
+        "E8-ML2-USR-04",
+        "E8-ML2-USR-05",
+        "E8-ML2-USR-06",
+        "E8-ML2-USR-07",
+        "E8-ML2-USR-08",
+        "E8-ML2-USR-09",
+        "E8-ML2-USR-10",
+        "E8-ML2-USR-11",
+        "E8-ML2-USR-12",
+        "E8-ML2-USR-13",
+        "E8-ML2-USR-14"
+      ],
+      "evidence": "software-applicability.json"
+    },
+    "MAC-10": {
+      "responsibility": "External",
+      "asset_group": "Managed Office endpoints",
+      "owner": "Site operator",
+      "check": "Site owner checks effective macro controls per applicable application and group. Require device evidence of absence for exclusions.",
+      "requires": [
+        "END-10"
+      ],
+      "controls": [
+        "E8-ML2-MAC-01",
+        "E8-ML2-MAC-02",
+        "E8-ML2-MAC-03",
+        "E8-ML2-MAC-04",
+        "E8-ML2-MAC-05"
+      ],
+      "evidence": "office-macro-policy.json"
+    },
+    "USR-10": {
+      "responsibility": "External",
+      "asset_group": "Managed browser endpoints",
+      "owner": "Site operator",
+      "check": "Capture locked policies on applicable managed browsers. A successful automated Chromium test alone cannot demonstrate managed settings.",
+      "requires": [
+        "END-10"
+      ],
+      "controls": [
+        "E8-ML2-USR-01",
+        "E8-ML2-USR-02",
+        "E8-ML2-USR-03",
+        "E8-ML2-USR-04",
+        "E8-ML2-USR-05"
+      ],
+      "evidence": "browser-policy.json"
+    },
+    "USR-11": {
+      "responsibility": "External",
+      "asset_group": "Office and PDF endpoints",
+      "owner": "Site operator",
+      "check": "Match effective Office and PDF settings to installed versions and verify a user cannot weaken the controls.",
+      "requires": [
+        "END-10"
+      ],
+      "controls": [
+        "E8-ML2-USR-06",
+        "E8-ML2-USR-07",
+        "E8-ML2-USR-08",
+        "E8-ML2-USR-09",
+        "E8-ML2-USR-10",
+        "E8-ML2-USR-11",
+        "E8-ML2-USR-12",
+        "E8-ML2-USR-13",
+        "E8-ML2-USR-14"
+      ],
+      "evidence": "document-policy.json"
+    },
+    "LOG-10": {
+      "responsibility": "Shared",
+      "asset_group": "Application and identity logs",
+      "owner": "Feature implementer and site operator",
+      "check": "Reconcile synthetic sign-in, logout and reset actions with protected records. Distinguish site MFA and grant events. Check for missing records and secret leakage.",
+      "requires": [
+        "IAM-10",
+        "LOG-12"
+      ],
+      "controls": [
+        "E8-ML2-ADM-13",
+        "E8-ML2-ADM-14",
+        "E8-ML2-MFA-13"
+      ],
+      "evidence": "identity-event-receipts.json"
+    },
+    "LOG-11": {
+      "responsibility": "External",
+      "asset_group": "Operating system audit",
+      "owner": "Site operator",
+      "check": "Reconcile representative permitted and denied process events and applicable PowerShell records with a protected destination.",
+      "requires": [
+        "INV-10",
+        "LOG-12"
+      ],
+      "controls": [
+        "E8-ML2-EXE-08",
+        "E8-ML2-USR-15",
+        "E8-ML2-USR-16"
+      ],
+      "evidence": "process-event-receipts.json"
+    },
+    "LOG-12": {
+      "responsibility": "Shared",
+      "asset_group": "Record collection",
+      "owner": "Feature implementer and site operator",
+      "check": "Site owner verifies protected delivery with a synthetic event. Compare sent and received IDs, simulate a gap, require detection and reject evidence loss.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-ADM-13",
+        "E8-ML2-ADM-14",
+        "E8-ML2-ADM-15",
+        "E8-ML2-EXE-08",
+        "E8-ML2-EXE-09",
+        "E8-ML2-MFA-13",
+        "E8-ML2-MFA-14",
+        "E8-ML2-USR-15",
+        "E8-ML2-USR-16",
+        "E8-ML2-USR-17"
+      ],
+      "evidence": "collector-reconciliation.json"
+    },
+    "IR-10": {
+      "responsibility": "External",
+      "asset_group": "Security operations",
+      "owner": "Site operator",
+      "check": "Submit a synthetic missing-log alert to the test queue. Require case assignment and an observed response within the approved interval.",
+      "requires": [
+        "LOG-12",
+        "LOG-10",
+        "LOG-11"
+      ],
+      "controls": [
+        "E8-ML2-ADM-16",
+        "E8-ML2-ADM-17",
+        "E8-ML2-EXE-10",
+        "E8-ML2-EXE-11",
+        "E8-ML2-MFA-15",
+        "E8-ML2-MFA-16",
+        "E8-ML2-USR-18",
+        "E8-ML2-USR-19"
+      ],
+      "evidence": "triage-timeline.json"
+    },
+    "IR-11": {
+      "responsibility": "External",
+      "asset_group": "Incident response",
+      "owner": "Site operator",
+      "check": "Run a tabletop using synthetic Goat observations. Preserve evidence and rehearse containment, escalation, notification and recovery without live notifications.",
+      "requires": [
+        "IR-10"
+      ],
+      "controls": [
+        "E8-ML2-ADM-18",
+        "E8-ML2-ADM-19",
+        "E8-ML2-ADM-20",
+        "E8-ML2-EXE-12",
+        "E8-ML2-EXE-13",
+        "E8-ML2-EXE-14",
+        "E8-ML2-MFA-17",
+        "E8-ML2-MFA-18",
+        "E8-ML2-MFA-19",
+        "E8-ML2-USR-20",
+        "E8-ML2-USR-21",
+        "E8-ML2-USR-22"
+      ],
+      "evidence": "incident-exercise.json"
+    },
+    "BAK-10": {
+      "responsibility": "Shared",
+      "asset_group": "SQLite data and release",
+      "owner": "Feature implementer and site operator",
+      "check": "Document a consistent database snapshot with matching build, settings and protected key references. Reject an incomplete set.",
+      "requires": [
+        "INV-10"
+      ],
+      "controls": [
+        "E8-ML2-BAK-01",
+        "E8-ML2-BAK-02",
+        "E8-ML2-BAK-03"
+      ],
+      "evidence": "backup-manifest.json"
+    },
+    "BAK-11": {
+      "responsibility": "External",
+      "asset_group": "Recovery storage",
+      "owner": "Site operator",
+      "check": "Exercise permissions for ordinary, administrator and backup roles against a disposable recovery copy. Preserve a separately protected copy.",
+      "requires": [
+        "BAK-10"
+      ],
+      "controls": [
+        "E8-ML2-BAK-03",
+        "E8-ML2-BAK-05",
+        "E8-ML2-BAK-06",
+        "E8-ML2-BAK-07",
+        "E8-ML2-BAK-08"
+      ],
+      "evidence": "backup-access-matrix.json"
+    },
+    "BAK-12": {
+      "responsibility": "Shared",
+      "asset_group": "Recovery environment",
+      "owner": "Feature implementer and site operator",
+      "check": "Restore the selected build, settings and snapshot in isolation. Check record, photo, revision, current access boundaries and actual data age and recovery time.",
+      "requires": [
+        "BAK-10",
+        "BAK-11"
+      ],
+      "controls": [
+        "E8-ML2-BAK-02",
+        "E8-ML2-BAK-04"
+      ],
+      "evidence": "disaster-recovery-report.json"
+    }
+  },
+  "features": {
+    "100-aspnet": {
+      "runtime": "Windows Server 2025, IIS, .NET Framework 4.8.1",
+      "implementation": "implementations/aspnet",
+      "controls": {
+        "E8-ML2-APP-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-05": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-06": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-07": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-08": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-09": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-10": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-11": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-05": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-06": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-07": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-08": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-01": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-02": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-03": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-04": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-05": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-06": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-07": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-08": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-09": {
+          "shared": [],
+          "site": [
+            "IAM-11",
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-10": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-11": {
+          "shared": [],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-12": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-14": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-15": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-17": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-01": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-02": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-03": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-04": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-05": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-06": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-07": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-08": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-09": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-10": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-11": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-12": {
+          "shared": [
+            "ADM-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-14": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-17": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-01": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-02": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11"
+          ]
+        },
+        "E8-ML2-EXE-03": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-04": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-05": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-06": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-07": {
+          "shared": [],
+          "site": [
+            "EXE-13"
+          ]
+        },
+        "E8-ML2-EXE-08": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12",
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-EXE-09": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-EXE-10": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-11": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-12": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-13": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-14": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MAC-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-USR-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-06": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-07": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-08": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-09": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-10": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-11": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-12": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-13": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-14": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-16": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-17": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-USR-18": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-19": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-21": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-22": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-BAK-01": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-02": {
+          "shared": [
+            "BAK-10",
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-03": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-04": {
+          "shared": [
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-05": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-06": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-07": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-08": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        }
+      }
+    },
+    "101-python": {
+      "runtime": "Gunicorn, Python, Flask",
+      "implementation": "implementations/python",
+      "controls": {
+        "E8-ML2-APP-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-05": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-06": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-07": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-08": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-09": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-10": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-11": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-05": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-06": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-07": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-08": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-01": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-02": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-03": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-04": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-05": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-06": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-07": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-08": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-09": {
+          "shared": [],
+          "site": [
+            "IAM-11",
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-10": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-11": {
+          "shared": [],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-12": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-14": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-15": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-17": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-01": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-02": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-03": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-04": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-05": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-06": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-07": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-08": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-09": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-10": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-11": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-12": {
+          "shared": [
+            "ADM-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-14": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-17": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-01": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-02": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11"
+          ]
+        },
+        "E8-ML2-EXE-03": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-04": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-05": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-06": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-07": {
+          "shared": [],
+          "site": [
+            "EXE-13"
+          ]
+        },
+        "E8-ML2-EXE-08": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12",
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-EXE-09": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-EXE-10": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-11": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-12": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-13": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-14": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MAC-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-USR-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-06": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-07": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-08": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-09": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-10": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-11": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-12": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-13": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-14": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-16": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-17": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-USR-18": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-19": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-21": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-22": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-BAK-01": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-02": {
+          "shared": [
+            "BAK-10",
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-03": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-04": {
+          "shared": [
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-05": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-06": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-07": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-08": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        }
+      }
+    },
+    "102-dotnet": {
+      "runtime": "Kestrel, ASP.NET Core",
+      "implementation": "implementations/dotnet",
+      "controls": {
+        "E8-ML2-APP-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-05": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-06": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-07": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-08": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-09": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-10": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-11": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-05": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-06": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-07": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-08": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-01": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-02": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-03": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-04": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-05": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-06": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-07": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-08": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-09": {
+          "shared": [],
+          "site": [
+            "IAM-11",
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-10": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-11": {
+          "shared": [],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-12": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-14": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-15": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-17": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-01": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-02": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-03": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-04": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-05": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-06": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-07": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-08": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-09": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-10": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-11": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-12": {
+          "shared": [
+            "ADM-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-14": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-17": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-01": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-02": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11"
+          ]
+        },
+        "E8-ML2-EXE-03": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-04": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-05": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-06": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-07": {
+          "shared": [],
+          "site": [
+            "EXE-13"
+          ]
+        },
+        "E8-ML2-EXE-08": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12",
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-EXE-09": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-EXE-10": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-11": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-12": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-13": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-14": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MAC-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-USR-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-06": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-07": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-08": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-09": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-10": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-11": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-12": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-13": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-14": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-16": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-17": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-USR-18": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-19": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-21": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-22": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-BAK-01": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-02": {
+          "shared": [
+            "BAK-10",
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-03": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-04": {
+          "shared": [
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-05": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-06": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-07": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-08": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        }
+      }
+    },
+    "103-typescript": {
+      "runtime": "Node.js, Express, TypeScript build",
+      "implementation": "implementations/typescript",
+      "controls": {
+        "E8-ML2-APP-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-05": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-06": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-07": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-08": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-09": {
+          "shared": [
+            "VUL-12",
+            "APP-10",
+            "VUL-13"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-10": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-APP-11": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-01": {
+          "shared": [
+            "INV-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-02": {
+          "shared": [
+            "VUL-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-03": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-04": {
+          "shared": [
+            "VUL-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-OS-05": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-06": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-07": {
+          "shared": [
+            "VUL-12",
+            "VUL-13"
+          ],
+          "site": [
+            "OS-10"
+          ]
+        },
+        "E8-ML2-OS-08": {
+          "shared": [
+            "INV-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-01": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-02": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-03": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-04": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-05": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-06": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-07": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-08": {
+          "shared": [
+            "IAM-10"
+          ],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-09": {
+          "shared": [],
+          "site": [
+            "IAM-11",
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-10": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-11": {
+          "shared": [],
+          "site": [
+            "IAM-12"
+          ]
+        },
+        "E8-ML2-MFA-12": {
+          "shared": [],
+          "site": [
+            "IAM-11"
+          ]
+        },
+        "E8-ML2-MFA-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-14": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-MFA-15": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-MFA-17": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MFA-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-01": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-02": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-03": {
+          "shared": [],
+          "site": [
+            "ADM-10"
+          ]
+        },
+        "E8-ML2-ADM-04": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-05": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-06": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-07": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-08": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-09": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-10": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-11": {
+          "shared": [
+            "ADM-11"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-12": {
+          "shared": [
+            "ADM-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-13": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-14": {
+          "shared": [
+            "LOG-10",
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-ADM-16": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-17": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-ADM-18": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-19": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-ADM-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-01": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-02": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11"
+          ]
+        },
+        "E8-ML2-EXE-03": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-04": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-05": {
+          "shared": [
+            "EXE-10"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-06": {
+          "shared": [],
+          "site": [
+            "EXE-12"
+          ]
+        },
+        "E8-ML2-EXE-07": {
+          "shared": [],
+          "site": [
+            "EXE-13"
+          ]
+        },
+        "E8-ML2-EXE-08": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "EXE-11",
+            "EXE-12",
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-EXE-09": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-EXE-10": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-11": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-EXE-12": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-13": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-EXE-14": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-MAC-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-MAC-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "MAC-10"
+          ]
+        },
+        "E8-ML2-USR-01": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-02": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-03": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-04": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-05": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-10"
+          ]
+        },
+        "E8-ML2-USR-06": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-07": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-08": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-09": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-10": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-11": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-12": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-13": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-14": {
+          "shared": [
+            "END-10"
+          ],
+          "site": [
+            "USR-11"
+          ]
+        },
+        "E8-ML2-USR-15": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-16": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": [
+            "LOG-11"
+          ]
+        },
+        "E8-ML2-USR-17": {
+          "shared": [
+            "LOG-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-USR-18": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-19": {
+          "shared": [],
+          "site": [
+            "IR-10"
+          ]
+        },
+        "E8-ML2-USR-20": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-21": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-USR-22": {
+          "shared": [],
+          "site": [
+            "IR-11"
+          ]
+        },
+        "E8-ML2-BAK-01": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-02": {
+          "shared": [
+            "BAK-10",
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-03": {
+          "shared": [
+            "BAK-10"
+          ],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-04": {
+          "shared": [
+            "BAK-12"
+          ],
+          "site": []
+        },
+        "E8-ML2-BAK-05": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-06": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-07": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        },
+        "E8-ML2-BAK-08": {
+          "shared": [],
+          "site": [
+            "BAK-11"
+          ]
+        }
+      }
+    }
+  }
+}
