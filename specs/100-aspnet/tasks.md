@@ -8,20 +8,20 @@ Work in order within this feature except for the two independent red test tasks 
 
 Start here. Test IDs with hyphens refer to the shared acceptance cases. The T001-style IDs are local tasks.
 
-- [ ] T001 Read [status](../../status.md), the local principles, specification and plan. Claim only 100-aspnet. Create or resume `specs/100-aspnet/handoff-100.md` with evidence, decisions and first unchecked task.
-- [ ] T002 Inspect `implementations/aspnet/CyberAus.Goat.csproj` and the available build and deployment environment. Record versions, native prerequisites and missing integration inputs in `specs/100-aspnet/handoff-100.md`. Continue independent work.
-- [ ] T003 Prepare `implementations/aspnet/CyberAus.Goat.csproj`, `implementations/aspnet/CyberAus.Goat.Tests/` and an isolated test fixture with known text and original photo bytes. Configure xUnit, dependency locking and test discovery. Verify a deliberate failed assertion is reported and remove that probe.
+- [X] T001 Read [status](../../status.md), the local principles, specification and plan. Claim only 100-aspnet. Create or resume `specs/100-aspnet/handoff-100.md` with evidence, decisions and first unchecked task.
+- [X] T002 Inspect `implementations/aspnet/CyberAus.Goat.csproj` and the available build and deployment environment. Record versions, native prerequisites and missing integration inputs in `specs/100-aspnet/handoff-100.md`. Continue independent work.
+- [X] T003 Prepare `implementations/aspnet/CyberAus.Goat.csproj`, `implementations/aspnet/CyberAus.Goat.Tests/` and an isolated test fixture with known text and original photo bytes. Configure xUnit, dependency locking and test discovery. Verify a deliberate failed assertion is reported and remove that probe.
 
 ## 2. Data, validation and storage
 
 Complete T003 before this phase. Work in small red, green and refactor cycles. Retain the red result for each new behaviour.
 
-- [ ] T004 Write failing T-01 tests in `implementations/aspnet/CyberAus.Goat.Tests/GoatTests.cs` for six-field round trips, Alive, Eat, repeat conflict, reset from both states and relative revisions. Verify a changed field or incorrect delta is detected.
-- [ ] T005 Implement the six properties and Eat and reset transitions in `implementations/aspnet/Goat.cs`. Pass T-01 model cases and document the invariants.
-- [ ] T006 Write failing T-06 tests in `implementations/aspnet/CyberAus.Goat.Tests/ValidationTests.cs` using the design field table. Include Unicode scalar counts, image size versus valid content, filename, empty description and missing name. Test the specified type and range restrictions.
-- [ ] T007 Implement server-side model validation in `implementations/aspnet/Goat.cs`. Confirm malformed or prohibited changes leave the original object intact. Keep transport-specific checks at the boundary.
-- [ ] T008 Write T-01 real SQLite tests in `implementations/aspnet/CyberAus.Goat.Tests/StoreTests.cs` for initial seed, one row, bound name search, binary round-trip, interrupted update, fresh open and reset at a nonzero revision.
-- [ ] T009 Implement `implementations/aspnet/GoatStore.cs`. Bind values and commit the record plus revision atomically. Preserve previously stored data on restart. Rerun the real store tests, including rollback and old-photo retention.
+- [X] T004 Write failing T-01 tests in `implementations/aspnet/CyberAus.Goat.Tests/GoatTests.cs` for six-field round trips, Alive, Eat, repeat conflict, reset from both states and relative revisions. Verify a changed field or incorrect delta is detected.
+- [X] T005 Implement the six properties and Eat and reset transitions in `implementations/aspnet/Goat.cs`. Pass T-01 model cases and document the invariants.
+- [X] T006 Write failing T-06 tests in `implementations/aspnet/CyberAus.Goat.Tests/ValidationTests.cs` using the design field table. Include Unicode scalar counts, image size versus valid content, filename, empty description and missing name. Test the specified type and range restrictions.
+- [X] T007 Implement server-side model validation in `implementations/aspnet/Goat.cs`. Confirm malformed or prohibited changes leave the original object intact. Keep transport-specific checks at the boundary.
+- [X] T008 Write T-01 real SQLite tests in `implementations/aspnet/CyberAus.Goat.Tests/StoreTests.cs` for initial seed, one row, bound name search, binary round-trip, interrupted update, fresh open and reset at a nonzero revision.
+- [X] T009 Implement `implementations/aspnet/GoatStore.cs`. Bind values and commit the record plus revision atomically. Preserve previously stored data on restart. Rerun the real store tests, including rollback and old-photo retention.
 - [ ] T010 Write failing T-04 and T-05 operation tests in `implementations/aspnet/CyberAus.Goat.Tests/OperationsTests.cs`. Apply edits and valid and rejected photograph replacements while Alive and Eaten. Assert full before and after records.
 - [ ] T011 Complete edit and upload operations in `implementations/aspnet/Goat.cs` and `implementations/aspnet/GoatStore.cs`. Make both transports use the same validation and write behaviour. Pass operation tests before wiring handlers.
 

@@ -1,0 +1,58 @@
+# .NET / C# build outputs
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+
+# Generated databases (Goat SQLite)
+App_Data/*.db
+App_Data/*.db-*
+goat.db
+goat.db-*
+*.sqlite
+*.sqlite3
+
+# Raw evidence and test artefacts (kept out of Git per AGENTS.md)
+/private/
+.private/
+evidence/
+artifacts/
+TestResults/
+*.trx
+*.coverage
+*.binlog
+
+# Secrets, local guidance and prompts (never committed)
+secrets.json
+appsettings.*.local.json
+*.pfx
+*.p12
+*.key
+*.pem
+.local/
+CLAUDE.local.md
+.local-guidance/
+prompts/
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# NuGet
+*.nupkg
+.nuget/
+!</tools/

@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Goat — ASP.NET Framework 4.8.1 canary web application (feature 100-aspnet).
+
+    Build:   dotnet build CyberAus.Goat.csproj -c Release
+    Publish: dotnet publish CyberAus.Goat.csproj -c Release
+             (deploy the published folder to IIS; see README.md)
+
+    SDK-style project targeting .NET Framework 4.8.1 so the application can be
+    built with the .NET SDK on any platform and deployed to IIS on Windows
+    Server 2025. The web assembly is CyberAus.Goat.dll; the root namespace is
+    CyberAus.Goat. Test sources live in the separate CyberAus.Goat.Tests
+    project and are excluded from this build and from publishing.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>CyberAus.Goat</AssemblyName>
+    <RootNamespace>CyberAus.Goat</RootNamespace>
+    <!-- Explicit item lists: keep test project and generated files out of the web build. -->
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.WebApi" Version="5.3.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" Version="4.1.0" />
+  </ItemGroup>
+
+  <!-- Application sources (explicit; no recursive globs). -->
+  <ItemGroup>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Goat.cs" />
+    <Compile Include="GoatFixture.cs" />
+    <Compile Include="GoatValidator.cs" />
+    <Compile Include="GoatStore.cs" />
+    <Compile Include="GoatController.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <!-- Web content. -->
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="Web.config" />
+    <Content Include="Default.aspx" />
+  </ItemGroup>
+
+  <!--
+    Native SQLite provider for the Windows deployment target. On Linux the
+    buildTransitive targets of sqlitepclraw.lib.e_sqlite3 stage the .so files
+    automatically; this item stages the win-x64 native library so the published
+    application carries a working e_sqlite3.dll for IIS on Windows Server 2025.
+  -->
+  <ItemGroup>
+    <None Include="$(NuGetPackageRoot)sqlitepclraw.lib.e_sqlite3/2.1.6/runtimes/win-x64/native/e_sqlite3.dll">
+      <Link>e_sqlite3.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,1 @@
+<%@ Application Codebehind="Global.asax.cs" Inherits="CyberAus.Goat.Global" Language="C#" %>

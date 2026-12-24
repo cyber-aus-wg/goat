@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Goat test project (feature 100-aspnet). Separate from the web build: its
+    sources and outputs never enter the application compilation or publish.
+
+    Build:  dotnet build CyberAus.Goat.Tests.csproj -c Release
+    Run:    copy xunit.console.exe (NuGet XUnit.Runner.Console net461 tools)
+            into the output directory, then run under mono on Linux:
+            mono xunit.console.exe CyberAus.Goat.Tests.dll
+    On Windows the same assembly runs with the Visual Studio test adapter or
+    xunit.console.exe directly. `dotnet test` is not used for net481 because
+    the SDK's .NET Framework test host is unreliable across platforms.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <AssemblyName>CyberAus.Goat.Tests</AssemblyName>
+    <RootNamespace>CyberAus.Goat.Tests</RootNamespace>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <IsPackable>false</IsPackable>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="XUnit.Runner.Console" Version="2.9.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../CyberAus.Goat.csproj" />
+  </ItemGroup>
+
+</Project>
