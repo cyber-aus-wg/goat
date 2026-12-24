@@ -4,7 +4,7 @@ Start at 100. All four features can run independently. On resume, use the select
 
 | Feature | Command | State | Owner | Next task | Handoff within feature folder |
 |---|---|---|---|---|---|
-| [100-aspnet](specs/100-aspnet/tasks.md) | `/speckit-implement 100-aspnet` | In progress | Claude Code (session worker) | T010 | `handoff-100.md` |
+| [100-aspnet](specs/100-aspnet/tasks.md) | `/speckit-implement 100-aspnet` | In progress | Claude Code (session worker) | T010 · Operations tests | `handoff-100.md` |
 | [101-python](specs/101-python/tasks.md) | `/speckit-implement 101-python` | Ready | Unassigned | T001 | `handoff-101.md` |
 | [102-dotnet](specs/102-dotnet/tasks.md) | `/speckit-implement 102-dotnet` | Ready | Unassigned | T001 | `handoff-102.md` |
 | [103-typescript](specs/103-typescript/tasks.md) | `/speckit-implement 103-typescript` | Ready | Unassigned | T001 | `handoff-103.md` |
